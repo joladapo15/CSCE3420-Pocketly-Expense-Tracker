@@ -1,3 +1,4 @@
+import { BASE_URL } from "../api/client";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/authLayout";
@@ -55,7 +56,7 @@ export default function Signup() {
     setErrors({});
 
     try {
-      const res = await fetch("http://localhost:5001/api/auth/register", {
+      const res = await fetch(`${BASE_URL}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
