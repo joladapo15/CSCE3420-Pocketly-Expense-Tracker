@@ -58,7 +58,27 @@ export default function Transactions() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 10;
+
+  const calculatePageSize = () => {
+    if (window.innerWidth <= 768) return 5;
+
+    const availableHeight = window.innerHeight - 360;
+    return Math.max(3, Math.floor(availableHeight / 56));
+  };
+
+  const [pageSize, setPageSize] = useState(calculatePageSize);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setPageSize(calculatePageSize());
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);

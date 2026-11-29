@@ -112,23 +112,25 @@ export default function Signup() {
           required
         />
 
-        <Input
-          label="Phone number (Optional)"
-          name="phone"
-          value={form.phone}
-          onChange={handleChange}
-          placeholder="(555) 000-0000"
-          prefix="+1"
-          error={errors.phone}
-        />
+        <div className="signup-row">
+          <Input
+            label="Phone (Optional)"
+            name="phone"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="(555) 000-0000"
+            prefix="+1"
+            error={errors.phone}
+          />
 
-        <Input
-          label="Your school (Optional)"
-          name="school"
-          value={form.school}
-          onChange={handleChange}
-          placeholder="Enter your school name"
-        />
+          <Input
+            label="School (Optional)"
+            name="school"
+            value={form.school}
+            onChange={handleChange}
+            placeholder="School name"
+          />
+        </div>
 
         <PasswordInput
           label="Password"

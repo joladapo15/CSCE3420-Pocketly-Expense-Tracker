@@ -1,5 +1,5 @@
 import PocketlyLogo from "../assets/Pocketly_logo.png";
-import authGraphic from "../assets/auth_graphic.jpg";
+import authGraphic from "../assets/greensavings.png";
 import "./authLayout.css";
 
 export default function AuthLayout({ title, subtitle, children }) {
@@ -25,7 +25,7 @@ export default function AuthLayout({ title, subtitle, children }) {
           <div className="auth-graphic-wrap">
             <img
               src={authGraphic}
-              alt="Pocketly 3D visual"
+              alt="Savings and financial growth"
               className="auth-graphic-img"
             />
           </div>
