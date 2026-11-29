@@ -1,12 +1,18 @@
 .sidebar {
-  width: 220px;
-  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  width: clamp(220px, 18vw, 280px);
+  height: 100vh;
+  height: 100dvh;
+  flex-shrink: 0;
+  align-self: flex-start;
   background: #181c20;
   border-right: 1px solid #262b33;
   display: flex;
   flex-direction: column;
   padding: 20px 12px;
   box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .sidebar-logo {
@@ -49,11 +55,13 @@
   align-items: center;
   gap: 10px;
   padding: 0 12px 12px;
+  min-width: 0;
 }
 
 .sidebar-avatar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
   border-radius: 50%;
   background: #a7ebc9;
   color: #14171a;
@@ -64,8 +72,27 @@
   justify-content: center;
 }
 
-.sidebar-name { color: #e5e7eb; font-size: 13px; font-weight: 600; }
-.sidebar-email { color: #6b7280; font-size: 11px; }
+.sidebar-user > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-name {
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-email {
+  color: #9ca3af;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .sidebar-logout {
   background: none;
@@ -79,3 +106,55 @@
 }
 
 .sidebar-logout:hover { color: #e5e7eb; }
+
+.sidebar-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sidebar-close {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(280px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 300;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-close {
+    display: block;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 10px;
+  }
+
+  .sidebar-close:hover {
+    color: #e5e7eb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}

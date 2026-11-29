@@ -200,7 +200,10 @@ export default function Dashboard() {
 
       <div className="dashboard-card">
         <h2>Recent Transactions</h2>
-        <TransactionTable transactions={recent} />
+
+        <div className="dashboard-table-wrap">
+          <TransactionTable transactions={recent} />
+        </div>
       </div>
     </div>
   );

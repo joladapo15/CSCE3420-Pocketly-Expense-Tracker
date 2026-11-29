@@ -351,3 +351,218 @@
   cursor: not-allowed;
 }
 
+.cat-healthcare {
+  background: rgba(45, 212, 191, 0.15);
+  color: #5eead4;
+}
+
+.cat-salary {
+  background: rgba(110, 231, 183, 0.15);
+  color: #6ee7b7;
+}
+
+.cat-allowance {
+  background: rgba(196, 181, 253, 0.15);
+  color: #c4b5fd;
+}
+
+.cat-freelance {
+  background: rgba(125, 211, 252, 0.15);
+  color: #7dd3fc;
+}
+
+.cat-other-income {
+  background: rgba(249, 168, 212, 0.15);
+  color: #f9a8d4;
+}
+
+.cat-default {
+  background: rgba(156, 163, 175, 0.15);
+  color: #9ca3af;
+}
+
+/* Custom Date Range */
+.tx-custom-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tx-custom-range input[type="date"] {
+  background: #1e2228;
+  border: 1px solid #343a44;
+  border-radius: 10px;
+  color: #e5e7eb;
+  font-size: 13px;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  padding: 8px 12px;
+  width: 150px;
+  color-scheme: dark;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.tx-custom-range input[type="date"]:focus {
+  border-color: #a7ebc9;
+}
+
+.tx-custom-range input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.tx-custom-range span {
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tx-page-container {
+  min-width: 0;
+  min-height: calc(100dvh - 56px);
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+.tx-card {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px 24px;
+  gap: 16px;
+}
+
+.tx-table-container {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.tx-page-container .tx-table th {
+  white-space: nowrap;
+}
+
+.tx-page-container .tx-table td {
+  padding: 12px 16px;
+}
+
+.tx-category-badge,
+.tx-amount,
+.tx-type-text {
+  white-space: nowrap;
+}
+
+.tx-pagination-bar {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.tx-pagination-controls {
+  flex-wrap: wrap;
+}
+
+.tx-search-input {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .tx-page-container {
+    min-height: calc(100dvh - 48px);
+  }
+
+  .tx-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tx-page-container {
+    min-height: auto;
+    gap: 16px;
+  }
+
+  .tx-header-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .tx-top-actions {
+    width: 100%;
+  }
+
+  .tx-search-box {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .tx-card {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .tx-card-header {
+    gap: 12px;
+  }
+
+  .tx-card-header > button {
+    width: 100%;
+  }
+
+  .tx-filters-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tx-filter-select,
+  .tx-reset-btn {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .tx-reset-btn {
+    justify-content: center;
+  }
+
+  .tx-table-container .tx-table {
+    min-width: 700px;
+  }
+
+  .tx-pagination-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tx-pagination-controls {
+    justify-content: center;
+  }
+
+  .tx-custom-range {
+    grid-column: 1 / -1;
+  }
+
+  .tx-custom-range input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  .tx-page-title {
+    font-size: 24px;
+  }
+
+  .tx-card {
+    padding: 14px;
+  }
+
+  .tx-pagination-info {
+    font-size: 12px;
+  }
+}

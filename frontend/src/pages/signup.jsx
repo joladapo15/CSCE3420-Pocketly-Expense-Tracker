@@ -1,3 +1,4 @@
+import { BASE_URL } from "../api/client";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/authLayout";
@@ -30,7 +31,6 @@ export default function Signup() {
     if (!form.email.trim()) errs.email = "Email is required.";
     else if (!/\S+@\S+\.\S+/.test(form.email))
       errs.email = "Enter a valid email address.";
-    if (!form.phone.trim()) errs.phone = "Phone number is required.";
     if (!form.password) errs.password = "Password is required.";
     else if (form.password.length < 8)
       errs.password = "Password must be at least 8 characters.";
@@ -46,34 +46,38 @@ export default function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const errs = validate();
+
     if (Object.keys(errs).length) {
       setErrors(errs);
       return;
     }
 
     setLoading(true);
+    setErrors({});
+
     try {
-      const res = await fetch("/api/auth/signup", {
+      const res = await fetch(`${BASE_URL}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          school: form.school,
+          full_name: form.name.trim(),
+          email: form.email.trim(),
           password: form.password,
+          institution_name: form.school.trim(),
+          phone_number: form.phone.trim(),
         }),
       });
+
+      const data = await res.json();
+
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setErrors({
-          form: data.message || "Something went wrong. Try again.",
-        });
-      } else {
-        navigate("/dashboard");
+        setErrors({ form: data.error || "Registration failed." });
+        return;
       }
-    } catch {
-      navigate("/dashboard");
+
+      navigate("/login");
+    } catch (err) {
+      setErrors({ form: "Cannot connect to the server. Please try again." });
     } finally {
       setLoading(false);
     }
@@ -108,24 +112,25 @@ export default function Signup() {
           required
         />
 
-        <Input
-          label="Phone number"
-          name="phone"
-          value={form.phone}
-          onChange={handleChange}
-          placeholder="(555) 000-0000"
-          prefix="+1"
-          error={errors.phone}
-          required
-        />
+        <div className="signup-row">
+          <Input
+            label="Phone (Optional)"
+            name="phone"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="(555) 000-0000"
+            prefix="+1"
+            error={errors.phone}
+          />
 
-        <Input
-          label="Your school (optional)"
-          name="school"
-          value={form.school}
-          onChange={handleChange}
-          placeholder="Enter your school name"
-        />
+          <Input
+            label="School (Optional)"
+            name="school"
+            value={form.school}
+            onChange={handleChange}
+            placeholder="School name"
+          />
+        </div>
 
         <PasswordInput
           label="Password"
