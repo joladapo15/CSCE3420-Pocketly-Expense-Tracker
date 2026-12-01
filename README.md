@@ -3,6 +3,24 @@
 
 Pocketly is a web application designed to help college students manage their income, expenses, and spending habits.
 
+## Live Application
+
+- Frontend: https://pocketly-frontend.vercel.app
+- Backend: https://pocketly-backend-2v6r.onrender.com
+- API Health Check: https://pocketly-backend-2v6r.onrender.com/api/health
+
+Users can access the deployed application directly without setting up the project locally.
+
+## Main Features
+
+- User registration and login with JWT authentication
+- Financial dashboard with summary cards and interactive charts
+- Add, edit, and delete income and expense transactions
+- Transaction categorization, search, filtering, and pagination
+- User profile, password, and avatar management
+- Responsive user interface
+- Persistent PostgreSQL data storage
+
 ## Tech Stack
 
 - Frontend: React, Vite, JavaScript, CSS
@@ -106,4 +124,15 @@ Never commit `.env`, passwords, or database credentials to GitHub. Use `.env.exa
 
 ## Project Status
 
-Initial development environment setup completed. Application features are under development.
+Completed, tested, and deployed.
+
+The frontend is hosted on Vercel, the backend on Render, and the PostgreSQL database on Neon.
+
+## Team Members
+
+CSCE 3420 - Internet Programming
+Fall 2026 - Team 05
+
+- Thi Ha Phuong Luu
+- Joshua Oladapo
+- Hriday Bhavsar
